@@ -1,0 +1,13 @@
+length,method,target,distractor,key,novel,malformed
+8192,BF16,27,4,0,1,0
+8192,First K,0,0,0,31,1
+8192,KIVI,0,0,1,19,12
+8192,D64,7,9,1,15,0
+8192,MSE allocation,14,10,0,8,0
+8192,Paired,13,8,1,10,0
+32768,BF16,16,12,1,3,0
+32768,First K,0,0,3,28,1
+32768,KIVI,0,0,1,16,15
+32768,D64,1,8,0,22,1
+32768,MSE allocation,5,12,4,11,0
+32768,Paired,1,8,0,23,0

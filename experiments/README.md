@@ -1,6 +1,12 @@
-# Which Keys Deserve More Bits? Learning from Later Reads at Fixed Cache Size
+# Tracing Errors in Quantized KV Caches
 
-## Current release
+See [revision50](revision50/) for the current five-model study, exact CPU checks and the GPU driver. For example, run python revision50/verify50.py from this directory.
+
+## Earlier reproduction stages
+
+Which Keys Deserve More Bits? Learning from Later Reads at Fixed Cache Size
+
+### Previous release
 
 The main text follows the clipping intervention, the fixed map, the matched study of key encoders, the head budget experiment, answers and system cost. The checkpoint list is in Appendix A. Use tests43.csv for the 1,023 paired comparisons. The preceding 841 comparisons retain their original family corrections. The 182 additions cover 84 comparisons per context length and fourteen MMLU-Pro contrasts. Each row reports its own comparator and method. A positive difference favors the method. Column holm_all adjusts all 1,023 tests as a sensitivity analysis. The tests overlap in prompts and purpose. The manuscript identifies each family separately.
 

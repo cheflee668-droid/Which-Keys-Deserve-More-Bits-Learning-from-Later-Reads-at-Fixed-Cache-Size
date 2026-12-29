@@ -7,3 +7,4 @@
 experiments/** -text !eol
 # Keep the original CSV writer line endings in the hashed revision inputs.
 experiments/revision/measure49/*.csv whitespace=cr-at-eol
+experiments/revision50/measure50/*.csv whitespace=cr-at-eol

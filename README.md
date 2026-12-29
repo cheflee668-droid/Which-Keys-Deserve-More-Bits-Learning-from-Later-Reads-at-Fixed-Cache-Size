@@ -1,4 +1,22 @@
-# Which Keys Deserve More Bits? Learning from Later Reads at Fixed Cache Size
+# Does Better Attention Mean Better Predictions?
+
+**Tracing Errors in Quantized KV Caches** follows the same change in a stored key through attention, the projected output, vocabulary probabilities and observed next-token loss. The five-checkpoint study uses each model's own start token or instruction template.
+
+[Current experiments](experiments/revision50/) · [Paired results](experiments/revision50/generated50/paired50.csv) · [Per-prompt measurements](experiments/revision50/measure50/) · [Verification](experiments/revision50/verify50.py)
+
+Run the new audit with Python 3.12 and NumPy 2.x from the repository root.
+
+~~~bash
+python experiments/revision50/verify50.py
+~~~
+
+The two official-implementation calibration conditions, generation limits, off-budget crossover controls and the earlier unformatted streams are identified in the [reproduction notes](experiments/revision50/README.md). The material below preserves the original paper's tables and figure numbering for reproducibility.
+
+---
+
+## Earlier study
+
+Which Keys Deserve More Bits? Learning from Later Reads at Fixed Cache Size
 
 **Paired** assigns one, two or three bits to each key channel while keeping the total number of label bits fixed. Calibration measures how later queries read each stored key. The resulting channel map stays fixed during inference.
 
