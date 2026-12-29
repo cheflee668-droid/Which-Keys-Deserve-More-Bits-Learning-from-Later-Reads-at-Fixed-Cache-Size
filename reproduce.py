@@ -101,6 +101,7 @@ def main():
           flush=True)
     if args.full:
         run(EXP, "verify.py")
+        run(EXP, "revision/audit49.py")
     if args.figures:
         figures()
 

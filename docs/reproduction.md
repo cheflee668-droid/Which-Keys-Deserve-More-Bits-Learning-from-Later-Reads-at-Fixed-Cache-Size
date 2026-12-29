@@ -51,6 +51,10 @@ The label block has shape `[128, 64]`. For a 64-token block, the label payload i
 - [tests43.csv](../experiments/published43/tests43.csv) contains 1,023 paired comparisons. Check the method, baseline, metric and unit on each row. Positive savings favor the named method. `holm` adjusts within the indicated family and `holm_all` adjusts across the archive.
 - Use [performance43.csv](../experiments/published43/performance43.csv) for full-model timings. Stages 39 and 42 used an integer dtype template for rotary coefficients in earlier packed timing runs. Stage 43 corrects the template and checks the packed path against dense reconstruction. Distinguish packed decoding from common-path timing with a dense decoder.
 
+## Sequence openings and answer changes
+
+Run the [revision audit](../experiments/revision/README.md) with `python experiments/revision/audit49.py`. It checks all 24 new files and rebuilds 13 LaTeX inputs and 20 numerical summaries under `build/revision/`. The full audit invokes this step after verifying the original stages. The five-bit budget-scope results previously used for Table 4 now appear in Appendix L. The new Table 4 crosses the beginning token with the number of exact keys.
+
 ## Fresh GPU measurements
 
 Run fresh measurements in a separate working copy. The reference checksums apply to the archived observations. Use a CUDA environment with the [GPU dependencies](../experiments/requirements-gpu.txt) and consult the [stage protocols](../experiments/README.md) for required data files, calibrated constants and third-party revisions.

@@ -27,3 +27,4 @@ dist/
 /experiments/official*/
 /experiments/bench/*.jsonl
 /experiments/pro10_sample.csv
+/experiments/measure49/

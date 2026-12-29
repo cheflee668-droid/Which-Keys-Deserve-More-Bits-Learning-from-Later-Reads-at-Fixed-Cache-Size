@@ -8,6 +8,12 @@
 
 A key can be easy to reconstruct and still be costly to perturb. In the example above, moving one bit between two Llama channels increases their reconstruction error and reduces the attention-weighted cost. The right panel compares two encoders that both retain the first key exactly.
 
+## What changes with a native start token?
+
+On the same 447 scored targets in each Exam pack, inserting BOS changes the saving from position weighting (Flat minus Paired) from **25.87 to −0.38** mnat/token on Llama and from **9.18 to 1.07** on Mistral. Neither remaining difference survives Holm correction. Relative to uniform two-bit keys with the same decoder, Paired still saves **4.29** and **10.98** mnat/token. On 560 additional MMLU-Pro questions Paired lowers answer loss against uniform widths on both models. Neither accuracy change survives correction.
+
+[New experiments, protocols and GPU driver](experiments/revision/) · [Prompt controls](experiments/revision/generated49/detail49.tex) · [Answer switches](experiments/revision/generated49/margins49.tex)
+
 ## Quick start
 
 Use Python 3.12 and NumPy. Run these commands from the repository root. The CPU path works offline after installing NumPy.
@@ -16,6 +22,7 @@ Use Python 3.12 and NumPy. Run these commands from the repository root. The CPU 
 python -m pip install -r requirements.txt
 python reproduce.py
 python reproduce.py --model all
+python experiments/revision/audit49.py
 python -m unittest discover -s tests -v
 ```
 
@@ -39,7 +46,7 @@ The full audit checks the input manifest, rebuilds the numerical summaries and c
 
 ## What does the allocation change?
 
-On 128 exam-text packs per model, the table shows negative log likelihood in nats per token. The last column measures how much of the First K gap to BF16 Paired closes. These are teacher-forced prediction losses. The [answer-generation results](experiments/published42/greedy42.tex) use separate protocols.
+On 128 exam-text packs per model without a beginning-of-sequence token (BOS), the table shows negative log likelihood in nats per token. The last column measures how much of the First K gap to BF16 Paired closes. These are teacher-forced prediction losses. The [answer-generation results](experiments/published42/greedy42.tex) use separate protocols.
 
 | Model | BF16 | First K | Paired | Gap closed |
 | --- | ---: | ---: | ---: | ---: |
@@ -49,7 +56,7 @@ On 128 exam-text packs per model, the table shows negative log likelihood in nat
 | Qwen3-8B | 1.33537 | 1.34434 | 1.33859 | 64.1% |
 | Mistral-7B | 1.20727 | 1.22763 | 1.21089 | 82.2% |
 
-[Full-precision measurements](experiments/published39/recovery39.csv) · [Matched encoder comparisons](experiments/published42/main42.tex) · [Statistical tests](experiments/published43/tests43.csv)
+[Full-precision measurements](experiments/published39/recovery39.csv) · [Matched encoder comparisons](experiments/revision/generated49/matched49.tex) · [Statistical tests](experiments/published43/tests43.csv)
 
 ![Calibration and test layer profiles, followed by interventions on one layer and on all layers](docs/figure3.png)
 

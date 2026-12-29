@@ -1,0 +1,9 @@
+model,method,mean_drift,max_abs
+Llama,Mass,0.0,0.0
+Llama,First,-0.26361100892358796,0.015379493935262945
+Llama,Raw,0.0,0.0
+Llama,Flat,0.0,0.0
+Mistral,Mass,0.0,0.0
+Mistral,First,0.1933787359754014,0.021132569451726813
+Mistral,Raw,0.0,0.0
+Mistral,Flat,0.0,0.0
