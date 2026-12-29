@@ -1,0 +1,9 @@
+method,correct,fix_tr,lose_tr,fix_native,lose_native
+BF16,488,108,56,0,0
+TR,436,0,0,56,108
+TR-C,460,82,58,53,81
+Center,445,74,65,52,95
+Fit+C,436,72,72,50,102
+Fit,436,66,66,50,102
+MSE,446,55,45,47,89
+Ends,441,70,65,51,98

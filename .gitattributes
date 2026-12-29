@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.png binary
+*.npz binary
+*.csv linguist-generated=true
+*.tex linguist-generated=true
+# The published manifest hashes exact bytes, including original CSV newlines.
+experiments/** -text !eol

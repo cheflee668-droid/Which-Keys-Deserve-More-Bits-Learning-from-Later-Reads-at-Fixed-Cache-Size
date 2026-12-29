@@ -1,0 +1,17 @@
+% Shared figure typography and marks, used at the final printed size.
+\definecolor{lake}{HTML}{236192}
+\definecolor{oxide}{HTML}{B24428}
+\definecolor{graphite}{HTML}{21252A}
+\definecolor{ash}{HTML}{ADB6BE}
+\definecolor{gridgray}{HTML}{DBE0E4}
+\definecolor{muted}{HTML}{53606C}
+\DeclareMathSizes{7.15}{7.15}{5}{5}
+\DeclareMathSizes{8.4}{8.4}{6}{5}
+\newcommand{\vsmall}{\fontfamily{phv}\fontsize{7.15}{8.25}\selectfont}
+\newcommand{\vtext}{\fontfamily{phv}\fontsize{8}{9.3}\selectfont}
+\newcommand{\vtitle}{\fontfamily{phv}\fontsize{8.4}{9.8}\selectfont}
+\tikzset{plate/.style={x=1cm,y=1cm,font=\vtext,inner sep=1pt,outer sep=0pt,text=graphite,line cap=round,line join=round},
+ ruler/.style={draw=graphite,line width=.42pt},hair/.style={draw=gridgray,line width=.32pt},
+ refline/.style={line width=.5pt,draw=muted,dash pattern=on 2pt off 1.7pt},
+ lab/.style={font=\vsmall},head/.style={font=\vtitle,anchor=west},thinlabel/.style={font=\vsmall,text=muted}}
+\newcommand{\subfigid}[1]{{\bfseries(#1)}\hspace{.42em}}

@@ -1,0 +1,29 @@
+\begin{tikzpicture}[plate]
+\def\distmodel#1#2#3{%
+\begin{scope}[shift={(#1,0)}]
+\node[font=\vtitle] at (1.19,3.08){#2};
+\foreach \k in {-2,0,2,4,6,8}{
+ \draw[hair] (-.14,{.315*\k})--(2.52,{.315*\k});}
+\draw[muted,line width=.53pt] (-.14,0)--(2.52,0);
+\def\prevx{0}
+\foreach \v/\sd [count=\ii from 0] in {#3}{
+  \pgfmathsetmacro{\x}{.065+.75*\ii}
+  \pgfmathsetmacro{\y}{.315*\v}
+  \ifnum\ii>0\draw[graphite,line width=.72pt] (\prevx,\prevy)--(\x,\y);\fi
+  \draw[muted,line width=.54pt] (\x,{\y-.315*\sd})--(\x,{\y+.315*\sd});
+  \foreach \k in {-1,1}\draw[muted,line width=.54pt] (\x-.075,{\y+\k*.315*\sd})--(\x+.075,{\y+\k*.315*\sd});
+  \ifdim\v pt<0pt\def\thiscol{oxide}\else\def\thiscol{lake}\fi
+  \node[circle,fill=\thiscol,draw=white,line width=.28pt,minimum size=4.5pt,inner sep=0pt] at (\x,\y){};
+  \xdef\prevx{\x}\xdef\prevy{\y}
+  \node[lab] at (\x,-.97){\ifcase\ii\relax 1\or 8\or 32\or 96\fi};
+}
+\draw[ruler] (-.14,-.738)--(2.52,-.738);
+\end{scope}}
+\input{lines37}
+\foreach \k in {-2,0,2,4,6,8}{\node[anchor=east,lab] at (1.16,{.315*\k}){$\k$};}
+\node[rotate=90] at (.29,.98){KL reduction (mnat/read)};
+\draw[ruler] (1.29,-.738)--(1.29,2.71);
+\node at (8.91,-1.42){Reader distance in blocks of 64 tokens};
+
+
+\end{tikzpicture}

@@ -1,0 +1,39 @@
+\begin{tikzpicture}[plate]
+\node[head] at (0,3.00){\subfigid{a}Decoded key coordinates};
+\draw[graphite,fill=white,line width=.6pt] (5.68,3)circle(1.95pt);
+\node[lab,anchor=west] at (5.82,3){Block A};
+\fill[lake] (7.41,2.945)rectangle++(.11,.11);
+\node[lab,anchor=west] at (7.62,3){Block B};
+\foreach \x/\k in {2.74/288,3.46/292,8.50/320,9.22/324}{
+\draw[hair] (\x,.04)--(\x,2.58);
+\node[lab] at (\x,-.20){\k};}
+\foreach \h/\desc/\dx/\cc in {2.18/{Native}/.72/lake,1.34/{E4}/0/oxide,.50/{Centered E4}/.72/lake}{
+  \node[anchor=west] at (.05,\h){\desc};
+  \draw[graphite,line width=.48pt] (2.74,\h+.135)--(8.50,\h+.135);
+  \draw[\cc,line width=.67pt] ({2.74+\dx},\h-.135)--({8.50+\dx},\h-.135);
+  \foreach \j in {0,...,3}{
+    \pgfmathsetmacro{\xx}{2.74+1.92*\j}
+    \draw[graphite,fill=white,line width=.65pt] (\xx,\h+.135) circle(1.92pt);
+    \fill[\cc] ({\xx+\dx-.052},\h-.187)rectangle++(.104,.104);}
+}
+\foreach \x in {2.74,8.50}{
+ \draw[oxide,thin,->,>=stealth] (\x+.72,1.935)--(\x+.084,1.31);}
+\draw[ruler] (2.44,.07)--(9.56,.07);
+\node[head] at (10.33,3.00){\subfigid{b}Attention on block B};
+\begin{scope}[shift={(11.31,.23)}]
+% x = 2.1 * (gap + .55). y = 4 * (probability - .30).
+\foreach \y/\v in {.4/{40\%},.8/{50\%},1.2/{60\%},1.6/{70\%},2.0/{80\%}}{
+ \node[anchor=east,lab] at (-.1,\y){\v};}
+\draw[hair] (0,.8)--(5.20,.8);
+\draw[ruler] (0,2.33)--(0,0)--(5.20,0);
+\foreach \x/\v in {1.155/0,3.255/1}{
+\draw[refline] (\x,0)--(\x,{4/(1+exp(-\v))-1.20});
+\node[lab,below] at (\x,-.035){\v};}
+\draw[graphite,line width=.86pt] plot[samples=48,domain=-.55:1.92,variable=\gap] ({2.1*(\gap+.55)},{4/(1+exp(-\gap))-1.20});
+\fill[oxide] (1.155,.8) circle(2.1pt);
+\fill[lake] (3.255,1.7242) circle(2.1pt);
+\node[text=oxide,lab,anchor=west] at (1.32,.55){E4\enspace 50.0\%};
+\node[text=lake,lab,anchor=east] at (3.18,2.03){Native, centered\enspace 73.1\%};
+\node[anchor=east,lab] at (5.2,-.29){$z_B-z_A$};
+\end{scope}
+\end{tikzpicture}

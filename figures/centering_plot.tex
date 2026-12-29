@@ -1,0 +1,57 @@
+\begin{tikzpicture}[plate]
+% Original per-head means. The ordinate of traces26 is 1.12 log10(KL/6).
+\node[head] at (.02,3.56){\subfigid{a}Attention KL per head (mnat)};
+\foreach \y/\v in {.2485/10,1.3685/100,2.4885/{1,000}}{
+  \draw[hair] (.85,\y)--(5.66,\y);
+  \node[anchor=east,lab] at (.79,\y){\v};}
+\draw[ruler] (.85,3.18)--(.85,0)--(5.66,0);
+\begin{scope}[xshift=-.039cm,xscale=1.148]
+\tikzset{trace/.style={draw=ash!60!white,line width=.31pt}}
+\input{traces26}
+\end{scope}
+\draw[oxide,line width=1.18pt] (1.247,.915)--(3.256,2.854);
+\draw[lake,line width=1.18pt] (3.256,2.854)--(5.265,.538);
+\foreach \x/\y/\co in {1.247/.915/graphite,3.256/2.854/oxide,5.265/.538/lake}
+\draw[fill=\co,draw=white,line width=.48pt] (\x,\y) circle (2.1pt);
+\node[anchor=east,lab] at (2.86,2.92){L28, H2};
+\draw[graphite,line width=.37pt] (2.90,2.92)--(3.11,2.87);
+\node[anchor=west,text=oxide] at (3.40,2.90){$54\times$};
+\node[anchor=west,lab] at (.89,-.26){FP16};
+\node[lab] at (3.256,-.26){E4};
+\node[anchor=east,lab] at (5.72,-.26){Centered};
+\node[head] at (6.23,3.56){\subfigid{b}KL reduction (mnat)};
+\node[head] at (11.61,3.56){\subfigid{c}NLL reduction (mnat/token)};
+\foreach \i/\m/\size in {0/{Qwen2.5}/1.5B,1/{Qwen2}/7B,2/{Qwen2.5}/7B}{
+\foreach \base in {7.455,13.12}{
+\node[lab,align=center] at ({\base+1.445*\i},-.39){\m\\\size};}}
+\foreach \y/\v in {0/0,.70/20,1.40/40,2.10/60}{
+ \draw[hair] (6.76,\y)--(11.035,\y);
+ \node[anchor=east,lab] at (6.70,\y){\v};}
+\foreach \y/\v in {0/0,.60/250,1.20/500,1.80/750,2.40/{1,000}}{
+ \draw[hair] (12.42,\y)--(16.74,\y);
+ \node[anchor=east,lab] at (12.36,\y){\v};}
+\fill[lake] (6.77,2.92) rectangle (7.05,3.13);
+\node[lab,anchor=west] at (7.12,3.025){Across blocks};
+\fill[ash!65] (9.04,2.92) rectangle (9.32,3.13);
+\node[lab,anchor=west] at (9.39,3.025){Within};
+\draw[lake,line width=.67pt] (12.6,3.02) circle (1.55pt);
+\node[lab,anchor=west] at (12.73,3.025){WikiText};
+\fill[oxide] (14.235,2.97)rectangle(14.335,3.07);
+\node[lab,anchor=west] at (14.4,3.025){GSM8K};
+\draw[graphite,line width=1.25pt] (15.62,3.02)--(15.90,3.02);
+\node[lab,anchor=west] at (15.95,3.025){Mean};
+\def\blocksplit#1#2#3#4{
+  \pgfmathsetmacro{\xx}{7.455+1.445*#1}
+  \fill[ash!65] (\xx-.41,0)rectangle(\xx+.41,.035*#3);
+  \fill[lake] (\xx-.41,0)rectangle(\xx+.41,.035*#2);
+  \node[lab,anchor=south] at (\xx,.035*#3+.04){#4\%};}
+\def\windowmean#1#2#3{
+  \pgfmathsetmacro{\xx}{13.12+1.445*#1}
+  \foreach \raw [count=\j from 0] in {#3}{
+    \ifnum\j<6\draw[lake,line width=.58pt] ({\xx-.355+.142*\j},.0024*\raw) circle(1.45pt);
+    \else\fill[oxide] ({\xx-.355+.142*(\j-6)-.044},.0024*\raw-.044)rectangle++(.088,.088);\fi}
+  \draw[graphite,line width=1.2pt] (\xx-.45,.0024*#2)--(\xx+.45,.0024*#2);}
+\input{overviewpairs}
+\draw[ruler] (6.76,2.73)--(6.76,0)--(11.035,0);
+\draw[ruler] (12.42,2.73)--(12.42,0)--(16.74,0);
+\end{tikzpicture}

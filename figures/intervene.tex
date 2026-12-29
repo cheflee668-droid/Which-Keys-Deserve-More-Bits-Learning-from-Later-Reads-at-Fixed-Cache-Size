@@ -1,0 +1,40 @@
+\endlinechar=-1\relax\input{surgery25}\endlinechar=13\relax%
+\begin{tikzpicture}[plate]
+\node[head] at (0,3.20){\subfigid{a}KL after each intervention (mnat)};
+\foreach \j/\titletext in {0/{Rounded grid},1/{Fix midpoint},2/{Fix width},3/{Fix both},4/{Reassign labels}}{
+  \node[anchor=west] at (.04,2.27-.477*\j){\titletext};}
+\draw[hair] (0,2.555)--(9.72,2.555);
+\draw[hair] (0,.617)--(9.72,.617);
+\foreach \i/\titletext/\vv in {0/{1.5B}/157.16,1/{7B}/108.56,2/{7B, L28 H2}/2122.66}{
+\begin{scope}[xshift={2.46cm+\i*2.49cm}]
+\node[lab] at (1.10,2.803){\titletext};
+\draw[ash,thin,densely dotted] (1.05,.165)--(1.05,2.497);
+\edef\series{\csname surgery\i\endcsname}
+\foreach \v [count=\j from 0] in \series {
+  \pgfmathsetmacro{\yy}{2.27-.477*\j}
+  \pgfmathsetmacro{\widthbar}{1.05*(\v/\vv)}
+  \def\col{ash}\ifnum\j=0\def\col{muted}\fi\ifnum\j=3\def\col{oxide}\fi\ifnum\j=4\def\col{lake}\fi
+  \fill[\col](0,\yy-.084)rectangle(\widthbar,\yy+.084);
+  \node[anchor=east,lab] at (2.22,\yy){\pgfmathprintnumber[fixed,precision=1,fixed zerofill,assume math mode=true,1000 sep={,}]{\v}};
+}
+\end{scope}}
+\draw[ruler] (0,.10)--(9.72,.10);
+\node[head] at (10.47,3.20){\subfigid{b}Same grid, different labels};
+\begin{scope}[shift={(10.55,-.14)}]
+\begin{scope}[yscale=.50]
+\foreach \x/\v in {1.71/10,3.42/100,5.13/{1,000}}{
+\draw[hair] (\x,.80)--(\x,6.15);
+\draw[hair] (.8,\x)--(6.15,\x);
+\node[lab,anchor=east] at (.73,\x){\v};
+\node[lab,anchor=north] at (\x,.71){\v};}
+\draw[ruler] (.8,6.15)--(.8,.80)--(6.15,.80);
+\draw[refline] (.80,.80)--(6.15,6.15);
+\input{headpoints}
+\draw[white,fill=oxide,line width=.46pt] (5.150,2.269) ellipse (2.4pt and 4.8pt);
+\draw[oxide,line width=.45pt] (5.014,2.21)--(4.72,1.88);
+\node[lab,anchor=east,text=oxide] at (4.72,1.80){L28, H2};
+\node[lab,anchor=west,fill=white] at (1.00,5.53){Reassigned KL (mnat)};
+\end{scope}
+\node[lab,anchor=east] at (6.24,-.22){Fixed-label KL (mnat)};
+\end{scope}
+\end{tikzpicture}

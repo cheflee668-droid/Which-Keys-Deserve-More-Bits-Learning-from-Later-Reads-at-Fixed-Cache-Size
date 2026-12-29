@@ -1,0 +1,36 @@
+\endlinechar=-1\relax\input{curve31}\endlinechar=13\relax%
+\begin{tikzpicture}[plate]
+\pgfplotsset{radius/.style={
+  width=4.40cm,height=3.01cm,scale only axis,enlargelimits=false,
+  axis lines*=left,axis line style={draw=graphite,line width=.42pt},
+  tick align=outside,major tick length=1.75pt,tick style={graphite,thin},
+  tick label style={font=\vsmall,/pgf/number format/assume math mode=true},
+  ymajorgrids,grid style={draw=gridgray,line width=.32pt},
+  scaled ticks=false,clip mode=individual,xmin=.787,xmax=1.006,
+  xtick={.793798,.85,.90,.95,1},xticklabels={$\rho$,.85,.90,.95,1},
+  every axis plot/.append style={line width=1.02pt,mark size=1.6pt}
+}}
+\def\drawcurve#1#2{\edef\points{\noexpand\addplot[#2] coordinates {\csname sweep#1\endcsname};}\points}
+\begin{axis}[radius,ylabel={NLL change (mnat/token)},ylabel style={font=\vtext},ymin=-6,ymax=51,ytick={0,15,30,45},legend style={at={(.994,.99)},anchor=north east,font=\vsmall,draw=none,fill=none,row sep=1.3pt,column sep=1.8pt},legend cell align=left]
+\draw[refline] (axis cs:.787,0)--(axis cs:1,0);
+\drawcurve{B7}{graphite,mark=*,mark size=1.55pt}\addlegendentry{Both}
+\drawcurve{O7}{oxide,dashed,mark=triangle*,mark size=1.85pt}\addlegendentry{Outer}
+\drawcurve{I7}{lake,mark=square*,mark size=1.3pt}\addlegendentry{Inner}
+\end{axis}
+\begin{axis}[radius,xshift=5.56cm,xmin=.897,xmax=1.003,xtick={.90,.95,.98,1},xticklabels={.90,.95,.98,1},ymin=-12,ymax=21,ytick={-10,0,10,20}]
+\draw[refline] (axis cs:.897,0)--(axis cs:1,0);
+\pgfplotsinvokeforeach{0,...,6}{\drawcurve{B#1}{ash,line width=.64pt,mark=*,mark size=1.04pt}}
+\drawcurve{B7}{graphite,mark=*}
+\node[lab,anchor=south west] at (axis cs:.954,-10.80){1.5B};
+\draw[muted,thin] (axis cs:.9535,-8.6)--(axis cs:.9505,-7.05);
+\end{axis}
+\begin{axis}[radius,xshift=11.12cm,ymin=-15,ymax=4.5,ytick={-15,-10,-5,0}]
+\draw[refline] (axis cs:.787,0)--(axis cs:1,0);
+\pgfplotsinvokeforeach{0,...,6}{\drawcurve{V#1}{ash,line width=.64pt,mark=*,mark size=1.04pt}}
+\drawcurve{V7}{lake,mark=square*,mark size=1.42pt}
+\node[lab,text=lake,anchor=west] at (axis cs:.796,-6.25){Mean};
+\end{axis}
+\foreach \x/\id/\t in {0/a/{Key levels},5.56/b/{Keys near full width},11.12/c/{Values}}{
+\node[head] at (\x,3.41){\subfigid{\id}\t};}
+\node at (7.76,-.78){Relative radius};
+\end{tikzpicture}

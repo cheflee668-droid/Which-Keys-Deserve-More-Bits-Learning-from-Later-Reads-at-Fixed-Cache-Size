@@ -1,0 +1,5 @@
+split,method,ref,gain,loss,both_correct,both_wrong
+8,preB,def64,8,9,21,26
+8,pro,def64,7,10,20,27
+16,preB,def64,8,16,12,28
+16,pro,def64,5,12,16,31

@@ -1,0 +1,79 @@
+label,metric,n,mean,sd,positive
+Mistral-7B,"tr minus hom, slice(None, None, None)",12,-1.3998358324608569,4.0602855213197735,3
+Mistral-7B,"Split minus center, slice(None, None, None)",12,-0.2893108663528469,3.4435652524188844,5
+Mistral-7B,"MSE minus Fit, slice(None, None, None)",12,7.9033856913709615,7.631087656321182,12
+Mistral-7B,"Gain minus Fit, slice(None, None, None)",12,-0.7426487455690912,3.110932020538727,6
+Mistral-7B,"Fit minus more, slice(None, None, None)",12,1.5125694666055234,5.909382666845835,9
+Mistral-7B,Fit minus fit4 streams 16,16,0.36683078750554543,4.988279728017511,9
+Mistral-7B,Fit minus fit16 streams 16,16,0.0,0.0,0
+Mistral-7B,Fit minus fit16 streams 64,64,0.0,0.0,0
+Mistral-7B,Fit minus end16 streams 16,16,0.23964877396683015,2.9432062846241025,10
+Mistral-7B,Fit minus end16 streams 64,64,0.019582706967549365,2.1909054846635105,31
+Mistral-7B,Fit minus mse16 streams 16,16,-1.0054478567664005,5.669309606041773,7
+Mistral-7B,Fit minus mse16 streams 64,64,-3.4911066159263386,5.360470925145191,17
+Qwen2.5-7B,"tr minus hom, slice(None, None, None)",12,212.7020749790887,118.66126618245971,12
+Qwen2.5-7B,"Split minus center, slice(None, None, None)",12,207.1543132623598,124.64138525565333,12
+Qwen2.5-7B,"MSE minus Fit, slice(None, None, None)",12,8.092318047674055,10.1978694677178,10
+Qwen2.5-7B,"Gain minus Fit, slice(None, None, None)",12,14.874325096757495,19.323080359124496,8
+Qwen2.5-7B,"Fit minus more, slice(None, None, None)",12,-9.673296533566281,18.442077422645852,4
+Qwen2.5-7B,"tr minus hom, slice(None, None, None)",12,212.7020749790887,118.66126618245971,12
+Qwen2.5-7B,"Split minus Split, slice(None, None, None)",12,0.0,0.0,0
+Qwen2.5-7B,"Split minus wide, slice(None, None, None)",12,0.0,0.0,0
+Qwen2.5-7B,"Split minus e5, slice(None, None, None)",12,-129.73965474749275,104.17950039131337,1
+Qwen2.5-7B,"Split minus best5, slice(None, None, None)",12,-124.63400724215116,100.39087578945039,2
+Qwen2.5-7B,"Split minus half32, slice(None, None, None)",12,204.18975196539557,127.18751482709193,12
+Qwen2.5-7B,"Split minus rescue, slice(None, None, None)",12,16.87693343400598,18.59467634429655,12
+Qwen2.5-7B,"Split minus splitK, slice(None, None, None)",12,4.311811344866819,15.020060366420013,7
+Qwen2.5-7B,"Split minus splitV, slice(None, None, None)",12,201.3101170575604,127.43943898697002,12
+Qwen2.5-7B,"Split minus Fit, slice(None, None, None)",12,202.62359061908828,127.3214790597415,12
+Qwen2.5-7B,"Split minus center, slice(None, None, None)",12,207.1543132623598,124.64138525565333,12
+Qwen2.5-7B,"Split minus tr, slice(None, None, None)",12,-9.127461383234243,20.430309270459922,4
+Qwen2.5-7B,"Split minus hom, slice(None, None, None)",12,203.57461359585446,124.92502977393161,12
+Qwen2.5-7B,"Split minus new, slice(None, None, None)",12,205.349267480914,125.57887219752865,12
+Qwen2.5-7B,"Split minus plus, slice(None, None, None)",12,200.56895004198077,131.18460315687344,12
+Qwen2.5-7B,Fit minus fit4 streams 16,16,3.796316598256751,8.018391174749672,10
+Qwen2.5-7B,Fit minus hom streams 16,16,1.666507461024917,11.380503567263384,8
+Qwen2.5-7B,Fit minus hom streams 64,64,2.90539597740644,11.48991375031779,36
+Qwen2.5-7B,Fit minus new streams 16,16,5.929153062043987,7.961587754869198,10
+Qwen2.5-7B,Fit minus new streams 64,64,6.048668777313304,8.642508988398815,47
+Qwen2.5-7B,Fit minus fit16 streams 16,16,0.0,0.0,0
+Qwen2.5-7B,Fit minus fit16 streams 64,64,0.0,0.0,0
+Qwen2.5-7B,Fit minus end16 streams 16,16,2.127772954227308,6.501766936403431,11
+Qwen2.5-7B,Fit minus end16 streams 64,64,2.0236841340257987,6.421595090040044,44
+Qwen2.5-7B,Fit minus mse16 streams 16,16,4.838536249516433,9.520315024948713,10
+Qwen2.5-7B,Fit minus mse16 streams 64,64,4.226930743036794,10.49363960312263,42
+Qwen2.5-7B,TR minus TR-C streams,64,92.26467614453748,43.23625747864755,64
+Llama 3-8B,"tr minus hom, slice(None, None, None)",12,-6.058306589028876,4.0498074933466714,1
+Llama 3-8B,"Split minus center, slice(None, None, None)",12,-5.8346206670169565,8.212717460905761,4
+Llama 3-8B,"MSE minus Fit, slice(None, None, None)",12,15.833931142371304,13.418701878400777,12
+Llama 3-8B,"Gain minus Fit, slice(None, None, None)",12,-1.6871766696198536,3.097685330834215,3
+Llama 3-8B,"Fit minus more, slice(None, None, None)",12,2.3424068726016394,4.480018091211049,9
+Llama 3-8B,Fit minus fit4 streams 16,16,1.2593747166033884,2.633564999262595,10
+Llama 3-8B,Fit minus fit16 streams 16,16,0.0,0.0,0
+Llama 3-8B,Fit minus end16 streams 16,16,-0.3096783778634357,1.7917168767479728,8
+Llama 3-8B,Fit minus mse16 streams 16,16,-15.553301199172838,8.51887125996355,0
+Qwen3-14B,"tr minus hom, slice(None, None, None)",12,5.754407503400941,9.459576021050138,8
+Qwen3-14B,"Split minus center, slice(None, None, None)",12,5.6929685304417035,9.846826588688652,8
+Qwen3-14B,"MSE minus Fit, slice(None, None, None)",12,-0.009942643881701482,9.016233135600869,4
+Qwen3-14B,"Gain minus Fit, slice(None, None, None)",12,-2.313684747887938,5.972486468211309,2
+Qwen3-14B,"Fit minus more, slice(None, None, None)",12,-10.438366965458856,12.882004751621208,1
+Qwen3-14B,"BF16 minus Axis, slice(0, 6, None)",6,-8.156636479041524,13.698199842010101,2
+Qwen3-14B,"MSE minus Axis, slice(0, 6, None)",6,10.869129262344734,8.073827486159509,6
+Qwen3-14B,"MSE minus axisK, slice(0, 6, None)",6,9.970178442214484,8.591094226180312,5
+Qwen3-14B,"MSE minus axisV, slice(0, 6, None)",6,1.4946469941604645,4.494045753917674,3
+Qwen3-14B,"MSE minus Fit, slice(0, 6, None)",6,2.0480147127865203,11.551245816936696,2
+Qwen3-14B,"BF16 minus Axis, slice(6, 12, None)",6,8.003712902752037,7.4981941120071,5
+Qwen3-14B,"MSE minus Axis, slice(6, 12, None)",6,1.896419130787974,7.10610763423264,4
+Qwen3-14B,"MSE minus axisK, slice(6, 12, None)",6,1.4002016560934099,8.787974163652722,4
+Qwen3-14B,"MSE minus axisV, slice(6, 12, None)",6,1.0817937038188712,3.1803360115049637,4
+Qwen3-14B,"MSE minus Fit, slice(6, 12, None)",6,-2.067900000549924,5.9369756292528635,2
+Qwen3-14B,"BF16 minus Axis, slice(0, 12, None)",12,-0.07646178814474373,13.49339449740914,7
+Qwen3-14B,"MSE minus Axis, slice(0, 12, None)",12,6.382774196566355,8.633685935927971,10
+Qwen3-14B,"MSE minus axisK, slice(0, 12, None)",12,5.685190049153948,9.417152898565876,9
+Qwen3-14B,"MSE minus axisV, slice(0, 12, None)",12,1.288220348989668,3.7180917079982834,7
+Qwen3-14B,"MSE minus Fit, slice(0, 12, None)",12,-0.009942643881701482,9.016233135600869,4
+Qwen3-14B,Fit minus fit4 streams 16,16,3.227227780032392,4.248784641101803,13
+Qwen3-14B,Fit minus axes streams 16,16,2.644661302582028,3.813062005068072,12
+Qwen3-14B,Fit minus fit16 streams 16,16,0.0,0.0,0
+Qwen3-14B,Fit minus end16 streams 16,16,-0.382683195103227,4.002307117763541,10
+Qwen3-14B,Fit minus mse16 streams 16,16,6.2917341821934265,5.120267755127356,14

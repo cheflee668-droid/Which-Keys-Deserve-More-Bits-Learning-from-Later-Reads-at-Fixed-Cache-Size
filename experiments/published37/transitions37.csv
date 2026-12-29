@@ -1,0 +1,13 @@
+model,left,right,both_correct,left_only,right_only,both_incorrect,net,different_outputs
+Qwen2.5-7B,Keys,Joint,243,73,34,34,39,123
+Qwen2.5-7B,Keys,D64,299,17,55,13,-38,79
+Qwen2.5-7B,Keys,First,271,45,34,34,11,98
+Qwen2.5-7B,Joint,D64,261,16,93,14,-77,115
+Qwen3-8B,Keys,Joint,359,20,3,2,17,24
+Qwen3-8B,Keys,D64,373,6,5,0,1,11
+Qwen3-8B,Keys,First,369,10,5,0,5,15
+Qwen3-8B,Joint,D64,358,4,20,2,-16,24
+Mistral-7B,Keys,Joint,261,47,42,34,5,99
+Mistral-7B,Keys,D64,293,15,59,17,-44,80
+Mistral-7B,Keys,First,271,37,43,33,-6,89
+Mistral-7B,Joint,D64,287,16,65,16,-49,87

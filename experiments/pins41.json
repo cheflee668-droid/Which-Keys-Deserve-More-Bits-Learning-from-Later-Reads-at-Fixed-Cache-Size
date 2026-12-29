@@ -1,0 +1,31 @@
+{
+  "cm": {
+    "repo": "cxiliao/ChanMix",
+    "sha": "29d7b4d6ec92dbc8a083ee69dfc2b26e924e77c6",
+    "files": {
+      "method/ChanMix/chanmix_utils.py": "bda72e621edb0bf3c5ff026ebcba0c28a7737765fad131b8442ee89d5237ffdb",
+      "method/ChanMix/quantize_class_v1.py": "7c7297b5da980ccda1a0676f22fdae6b9a70f253ab72c48524b2dad642692477"
+    }
+  },
+  "mx": {
+    "repo": "ZeroNLP/MixKVQ",
+    "sha": "f9c08bcb9bbcc295d11a33ed30716f9a3bd0d603",
+    "files": {
+      "mixkvq/channel_mask.py": "b1f329a49d89fedb28806c96ba8681552c308f625fa6bd1cd4e7eed05c10f786",
+      "mixkvq/manager.py": "f7aeb403287003c5645e34971b5437961e6e6338923608565a56e586f8fc4a1b",
+      "mixkvq/kernel_loader.py": "2e3d39632b2466c1bbf4d0910149502565f749091d69f1de1ed6efadc5c6f26d",
+      "mixkvq/quantization.py": "a1857b12039a2d2419713d4cb4201728c58e9a93a7fcffaa7cfb5e243dace540"
+    }
+  },
+  "aa": {
+    "repo": "HannahLaus/aatc-kv-cache-transform-coding",
+    "sha": "70e406a81566647f51ee1a89018b3609c4873135",
+    "files": {
+      "palu/model/modules/svd_linear.py": "07fac008934d7283224602600891a146a846127e6aebd4c72347068de79e3734",
+      "palu/model/modules/quant.py": "48aef5b17a01fd5aa077b3fe18e060fd51bd8f5e7f57d5f029c3a9a374ba3945",
+      "rd_calibration.py": "fba6af7305cb1d1d16e5eb3ad841c51964f6b129b9563da11ed859798b8e5a43",
+      "bit_allocation.py": "94ed531fc6ae4b2cbeab2a975b91c8ed5f193031c2a8bb8c79b56b0b6290140a",
+      "run_bit_allocation.py": "59079ba0234c36fdd892309eb6bb13eb3ab6a01d8c813c1cd4d3e8d42503cc90"
+    }
+  }
+}

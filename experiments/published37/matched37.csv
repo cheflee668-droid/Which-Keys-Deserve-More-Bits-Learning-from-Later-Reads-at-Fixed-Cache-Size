@@ -1,0 +1,9 @@
+model,writer,original,compressed,changed
+Qwen2.5-7B,First,310,305,106
+Qwen2.5-7B,Keys,322,316,95
+Qwen2.5-7B,Joint,290,277,122
+Qwen2.5-7B,D64,345,354,43
+Qwen3-8B,First,368,374,22
+Qwen3-8B,Keys,373,379,16
+Qwen3-8B,Joint,363,362,29
+Qwen3-8B,D64,379,378,7

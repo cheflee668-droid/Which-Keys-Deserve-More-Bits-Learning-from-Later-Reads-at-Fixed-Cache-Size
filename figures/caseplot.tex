@@ -1,0 +1,45 @@
+\begin{tikzpicture}[plate]
+\definecolor{deep}{HTML}{103F61}
+\definecolor{pale}{HTML}{F3F7FA}
+\definecolor{middle}{HTML}{79B4CA}
+\node[head] at (0,3.93){\subfigid{a}Total KL by segment (mnat)};
+\node[head] at (11.73,3.93){\subfigid{b}Mean KL by component};
+\foreach \i/\s in {0/{No centering},1/{Collapsed only},2/{Others only},3/{All groups}}
+\node[anchor=east] at (2.05,2.84-.666*\i){\s};
+\foreach \x/\t in {4.395/{WikiText},9.03/GSM8K}{
+\node at (\x,3.475){\t};
+\draw[muted,line width=.4pt] (\x-2.18,3.25)--(\x+2.18,3.25);}
+\foreach \j in {0,...,5}{
+\node[lab] at (2.52+.75*\j,.27){\the\numexpr\j+1\relax};
+\node[lab] at (7.155+.75*\j,.27){\the\numexpr\j+1\relax};}
+\foreach \x/\v in {12.53/10,14.15/100,15.77/{1,000}}{
+\draw[hair] (\x,.52)--(\x,3.16);
+\node[lab] at (\x,.27){\v};}
+\draw[ruler] (11.88,.52)--(16.78,.52);
+\fill[lake] (11.94,3.42) rectangle++(.108,.108);
+\node[anchor=west,lab] at (12.18,3.475){Across blocks};
+\draw[graphite,line width=.7pt,fill=white] (14.49,3.475)circle(1.7pt);
+\node[anchor=west,lab] at (14.66,3.475){Within blocks};
+\def\shadecell#1{\ifnum#1<51\edef\paint{middle!\number\numexpr2*#1\relax!pale}\else\edef\paint{deep!\number\numexpr2*#1-100\relax!middle}\fi}
+\def\obs#1#2#3#4{
+ \pgfmathsetmacro{\xx}{2.52+.75*#2+ifthenelse(#2>5,.135,0)}
+ \pgfmathsetmacro{\yy}{2.84-.666*#1}
+ \shadecell{#4}
+ \fill[\paint] (\xx-.368,\yy-.325) rectangle++(.736,.65);
+ \ifnum#4>65\def\tone{white}\else\def\tone{graphite}\fi
+ \node[lab,text=\tone,inner sep=0pt] at (\xx,\yy){#3};}
+\def\component#1#2#3#4#5{
+ \pgfmathsetmacro{\yy}{2.84-.666*#1}
+ \pgfmathsetmacro{\xx}{10.91+1.62*#2}
+ \pgfmathsetmacro{\zz}{10.91+1.62*#3}
+ \draw[ash,line width=.85pt] (\xx,\yy)--(\zz,\yy);
+ \fill[lake] (\xx-.056,\yy-.056) rectangle++(.112,.112);
+ \draw[graphite,fill=white,line width=.73pt] (\zz,\yy)circle(1.85pt);}
+\input{segmentcells}
+% A log color key for the 12 held-out segments.
+\foreach \v in {0,1,...,99}{
+ \shadecell{\v}
+ \fill[\paint] (7.31+.028*\v,3.829)rectangle++(.030,.18);}
+\node[lab,anchor=east] at (7.23,3.92){10};
+\node[lab,anchor=west] at (10.18,3.92){5,000};
+\end{tikzpicture}
